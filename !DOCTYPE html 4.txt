@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生活汉字 - 65 иероглифов для жизни в Китае</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(180deg, #fff5f7 0%, #ffe4ec 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            padding-top: 10px;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8e53 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .app-title {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e91e63 0%, #ff5722 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e91e63 0%, #ff6b35 50%, #ff8e53 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 65, 108, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 65, 108, 0.5);
+        }
+
+        /* Category Pills */
+        .categories {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .pill {
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pill:hover {
+            transform: translateY(-2px);
+        }
+
+        .pill.active {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .pill.food {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .pill.shopping {
+            background: white;
+            color: #4ecdc4;
+            border-color: #4ecdc4;
+        }
+
+        .pill.transport {
+            background: white;
+            color: #45b7d1;
+            border-color: #45b7d1;
+        }
+
+        .pill.places {
+            background: white;
+            color: #96ceb4;
+            border-color: #96ceb4;
+        }
+
+        .pill.emergency {
+            background: white;
+            color: #feca57;
+            border-color: #feca57;
+        }
+
+        .pill.numbers {
+            background: white;
+            color: #ff9ff3;
+            border-color: #ff9ff3;
+        }
+
+        .pill.time {
+            background: white;
+            color: #54a0ff;
+            border-color: #54a0ff;
+        }
+
+        .pill.phrases {
+            background: white;
+            color: #5f27cd;
+            border-color: #5f27cd;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .character-card {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 3px solid transparent;
+        }
+
+        .character-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+        }
+
+        .character-card.food-card {
+            border-left-color: #ff6b6b;
+        }
+
+        .character-card.number-card {
+            border-left-color: #ff9ff3;
+        }
+
+        .character-card.time-card {
+            border-left-color: #54a0ff;
+        }
+
+        .card-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 2em;
+            opacity: 0.8;
+        }
+
+        .main-char {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 4.5em;
+            font-weight: 700;
+            text-align: center;
+            margin: 10px 0 20px;
+            color: #2d3436;
+            line-height: 1;
+        }
+
+        .phonetic-box {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .pinyin-display {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #e91e63;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .tone-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9em;
+            margin-left: 8px;
+        }
+
+        .tone-1 { background: #e74c3c; }
+        .tone-2 { background: #27ae60; }
+        .tone-3 { background: #f39c12; }
+        .tone-4 { background: #3498db; }
+        .tone-0 { background: #95a5a6; }
+
+        .phonetic-breakdown {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .phoneme {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .phoneme.initial {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .phoneme.final {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .phoneme.plus {
+            background: transparent;
+            color: #999;
+            font-size: 1.2em;
+            padding: 0;
+        }
+
+        .pronunciation-tip {
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+            font-style: italic;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        .translation {
+            text-align: center;
+            font-size: 1.2em;
+            color: #2d3436;
+            font-weight: 600;
+            margin: 15px 0 5px;
+        }
+
+        .strokes {
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border-radius: 12px;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .example-label {
+            font-weight: 700;
+            color: #856404;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .example-text {
+            color: #533f03;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .example-trans {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 3px;
+        }
+
+        /* Phonetics Section */
+        .phonetics-section {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .subsection-title {
+            color: #e91e63;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin: 30px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px dashed #ffcdd2;
+        }
+
+        .description-text {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            background: #fff5f7;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid #e91e63;
+        }
+
+        .phonetics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .phonetic-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .phonetic-card:hover {
+            background: #fff5f7;
+            transform: translateY(-3px);
+        }
+
+        .phonetic-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .letter-box {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #2d3436;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .sound-info h3 {
+            font-size: 1.3em;
+            color: #2d3436;
+            margin-bottom: 3px;
+        }
+
+        .sound-type {
+            color: #e91e63;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .phonetic-description {
+            color: #555;
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+
+        /* Phrase Cards */
+        .phrase-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid #e91e63;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phrase-number {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 36px;
+            height: 36px;
+            background: #e91e63;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .phrase-content {
+            margin-left: 50px;
+        }
+
+        .phrase-chinese {
+            font-family: 'Noto Sans SC', sans-serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+
+        .phrase-pinyin {
+            font-size: 1.3em;
+            color: #e91e63;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .phrase-russian {
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .phrase-tip {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #888;
+            font-size: 0.95em;
+            font-style: italic;
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .tip-icon {
+            font-size: 1.2em;
+        }
+
+        /* Audio Button */
+        .audio-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8e53 100%);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.3em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Hidden sections */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2em; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .phonetics-grid { grid-template-columns: 1fr; }
+            .phrase-content { margin-left: 0; margin-top: 50px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🥟</div>
+            <div class="app-title">生活汉字</div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero" id="hero-section">
+            <h1>65 иероглифов с произношением</h1>
+            <p>Подробный разбор: как правильно произносить каждый звук.</p>
+            <button class="start-btn" onclick="showMainContent()">
+                <span>开始</span> учить
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div id="main-content" class="content-section">
+            <!-- Categories -->
+            <div class="categories">
+                <div class="pill food active" onclick="filterCategory('food')">
+                    Еда 🍜
+                </div>
+                <div class="pill numbers" onclick="filterCategory('numbers')">
+                    Цифры 🔢
+                </div>
+                <div class="pill time" onclick="filterCategory('time')">
+                    Время ⏰
+                </div>
+                <div class="pill shopping" onclick="filterCategory('shopping')">
+                    Покупки 💰
+                </div>
+                <div class="pill phrases" onclick="filterCategory('phrases')">
+                    Фразы 💬
+                </div>
+                <div class="pill transport" onclick="filterCategory('transport')">
+                    Транспорт 🚗
+                </div>
+                <div class="pill places" onclick="filterCategory('places')">
+                    Места 🗺️
+                </div>
+                <div class="pill emergency" onclick="filterCategory('emergency')">
+                    Экстренное 🆘
+                </div>
+            </div>
+
+            <!-- Cards Container -->
+            <div id="cards-container" class="cards-grid"></div>
+
+            <!-- Phonetics Section -->
+            <div class="phonetics-section" id="phonetics-section">
+                <h2 class="section-title">
+                    📖 Как произносить пиньинь
+                </h2>
+
+                <div class="subsection-title">
+                    🔤 Инициали (согласные в начале)
+                </div>
+                <div class="description-text">
+                    В китайском нет глухих/звонких, как в русском. Есть <strong>придыхательные</strong> (с выдохом) и <strong>непридыхательные</strong> (короткие).
+                </div>
+                <div class="phonetics-grid" id="initials-grid"></div>
+
+                <div class="subsection-title">
+                    🔊 Финали (гласные окончания)
+                </div>
+                <div class="phonetics-grid" id="finals-grid"></div>
+            </div>
+
+            <!-- Useful Phrases Section -->
+            <div style="margin-top: 40px;">
+                <h2 class="section-title">
+                    💬 Полезные фразы
+                </h2>
+                <div id="phrases-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        const characters = {
+            food: [
+                {char: "吃", pinyin: "chī", tone: 1, initial: "ch", final: "i", 
+                 trans: "есть", strokes: 6, example: "吃饭", exTrans: "кушать",
+                 tip: '"ч" твёрже нашего, с выдохом', icon: "🍽️"},
+                {char: "喝", pinyin: "hē", tone: 1, initial: "h", final: "e",
+                 trans: "пить", strokes: 12, example: "喝水", exTrans: "пить воду",
+                 tip: '"х" грубое, как дыхание на стекло', icon: "🥤"},
+                {char: "饭", pinyin: "fàn", tone: 4, initial: "f", final: "an",
+                 trans: "еда/рис", strokes: 7, example: "午饭", exTrans: "обед",
+                 tip: '"ань" мягко, язык впереди', icon: "🍚"},
+                {char: "菜", pinyin: "cài", tone: 4, initial: "c", final: "ai",
+                 trans: "блюдо", strokes: 11, example: "点菜", exTrans: "заказать еду",
+                 tip: '"ц" с сильным выдохом', icon: "🥬"},
+                {char: "肉", pinyin: "ròu", tone: 4, initial: "r", final: "ou",
+                 trans: "мясо", strokes: 6, example: "鸡肉", exTrans: "курятина",
+                 tip: 'между "ж" и "р"', icon: "🥩"},
+                {char: "茶", pinyin: "chá", tone: 2, initial: "ch", final: "a",
+                 trans: "чай", strokes: 9, example: "喝茶", exTrans: "пить чай",
+                 tip: '"а" открыто', icon: "🍵"},
+                {char: "水", pinyin: "shuǐ", tone: 3, initial: "sh", final: "ui",
+                 trans: "вода", strokes: 4, example: "水果", exTrans: "фрукты",
+                 tip: '"ш" твёрдое, губы в трубочку', icon: "💧"},
+                {char: "酒", pinyin: "jiǔ", tone: 3, initial: "j", final: "iu",
+                 trans: "алкоголь", strokes: 10, example: "喝酒", exTrans: "пить алкоголь",
+                 tip: '"цз" мягкое, зубы сжаты', icon: "🍺"}
+            ],
+            numbers: [
+                {char: "一", pinyin: "yī", tone: 1, initial: "y", final: "i",
+                 trans: "один", strokes: 1, example: "一个", exTrans: "один (штука)",
+                 tip: '"и" высокое и ровное', icon: "1️⃣"},
+                {char: "二", pinyin: "èr", tone: 4, initial: "∅", final: "er",
+                 trans: "два", strokes: 2, example: "二月", exTrans: "февраль",
+                 tip: '"ар" с ретрофлексом', icon: "2️⃣"},
+                {char: "三", pinyin: "sān", tone: 1, initial: "s", final: "an",
+                 trans: "три", strokes: 3, example: "三月", exTrans: "март",
+                 tip: '"с" как в "сам"', icon: "3️⃣"},
+                {char: "四", pinyin: "sì", tone: 4, initial: "s", final: "i",
+                 trans: "четыре", strokes: 5, example: "四个", exTrans: "четыре штуки",
+                 tip: '"сы" как в "сыр"', icon: "4️⃣"},
+                {char: "五", pinyin: "wǔ", tone: 3, initial: "w", final: "u",
+                 trans: "пять", strokes: 4, example: "五月", exTrans: "май",
+                 tip: '"у" опускается, потом поднимается', icon: "5️⃣"},
+                {char: "六", pinyin: "liù", tone: 4, initial: "l", final: "iu",
+                 trans: "шесть", strokes: 4, example: "六月", exTrans: "июнь",
+                 tip: '"лью" мягко', icon: "6️⃣"},
+                {char: "七", pinyin: "qī", tone: 1, initial: "q", final: "i",
+                 trans: "семь", strokes: 2, example: "七月", exTrans: "июль",
+                 tip: '"чи" с придыханием', icon: "7️⃣"},
+                {char: "八", pinyin: "bā", tone: 1, initial: "b", final: "a",
+                 trans: "восемь", strokes: 2, example: "八月", exTrans: "август",
+                 tip: '"ба" коротко', icon: "8️⃣"},
+                {char: "九", pinyin: "jiǔ", tone: 3, initial: "j", final: "iu",
+                 trans: "девять", strokes: 2, example: "九月", exTrans: "сентябрь",
+                 tip: '"цзю" вниз-вверх', icon: "9️⃣"},
+                {char: "十", pinyin: "shí", tone: 2, initial: "sh", final: "i",
+                 trans: "десять", strokes: 2, example: "十月", exTrans: "октябрь",
+                 tip: '"ши" восходящий тон', icon: "🔟"},
+                {char: "零", pinyin: "líng", tone: 2, initial: "l", final: "ing",
+                 trans: "ноль", strokes: 13, example: "零度", exTrans: "ноль градусов",
+                 tip: '"лин" носовое', icon: "0️⃣"},
+                {char: "半", pinyin: "bàn", tone: 4, initial: "b", final: "an",
+                 trans: "половина", strokes: 5, example: "八点半", exTrans: "8:30",
+                 tip: '"бань" резко вниз', icon: "½"}
+            ],
+            time: [
+                {char: "点", pinyin: "diǎn", tone: 3, initial: "d", final: "ian",
+                 trans: "час (точка)", strokes: 9, example: "几点", exTrans: "который час?",
+                 tip: '"дянь" вниз-вверх', icon: "🕐"},
+                {char: "分", pinyin: "fēn", tone: 1, initial: "f", final: "en",
+                 trans: "минута", strokes: 4, example: "十分", exTrans: "10 минут",
+                 tip: '"фэнь" ровно', icon: "⏱️"},
+                {char: "现", pinyin: "xiàn", tone: 4, initial: "x", final: "ian",
+                 trans: "настоящий", strokes: 8, example: "现在", exTrans: "сейчас",
+                 tip: '"сянь" мягко', icon: "⏳"},
+                {char: "在", pinyin: "zài", tone: 4, initial: "z", final: "ai",
+                 trans: "находиться", strokes: 6, example: "在家", exTrans: "дома",
+                 tip: '"цзай" резко', icon: "📍"},
+                {char: "今", pinyin: "jīn", tone: 1, initial: "j", final: "in",
+                 trans: "нынешний", strokes: 4, example: "今天", exTrans: "сегодня",
+                 tip: '"цзинь" мягко', icon: "📅"},
+                {char: "天", pinyin: "tiān", tone: 1, initial: "t", final: "ian",
+                 trans: "день/небо", strokes: 4, example: "天气", exTrans: "погода",
+                 tip: '"тьянь" с выдохом', icon: "☀️"},
+                {char: "明", pinyin: "míng", tone: 2, initial: "m", final: "ing",
+                 trans: "яркий/завтра", strokes: 8, example: "明天", exTrans: "завтра",
+                 tip: '"мин" носовое', icon: "🔮"},
+                {char: "昨", pinyin: "zuó", tone: 2, initial: "z", final: "uo",
+                 trans: "вчерашний", strokes: 9, example: "昨天", exTrans: "вчера",
+                 tip: '"цзо" восходяще', icon: "📆"},
+                {char: "早", pinyin: "zǎo", tone: 3, initial: "z", final: "ao",
+                 trans: "рано/утро", strokes: 6, example: "早上", exTrans: "утро",
+                 tip: '"цзао" вниз-вверх', icon: "🌅"},
+                {char: "晚", pinyin: "wǎn", tone: 3, initial: "w", final: "an",
+                 trans: "поздно/вечер", strokes: 11, example: "晚上", exTrans: "вечер",
+                 tip: '"вань" мягко', icon: "🌙"}
+            ],
+            shopping: [
+                {char: "多", pinyin: "duō", tone: 1, initial: "d", final: "uo",
+                 trans: "много", strokes: 6, example: "多少", exTrans: "сколько?",
+                 tip: '"дуо" ровно', icon: "📈"},
+                {char: "少", pinyin: "shǎo", tone: 3, initial: "sh", final: "ao",
+                 trans: "мало", strokes: 4, example: "太少", exTrans: "слишком мало",
+                 tip: '"шао" вниз-вверх', icon: "📉"},
+                {char: "钱", pinyin: "qián", tone: 2, initial: "q", final: "ian",
+                 trans: "деньги", strokes: 10, example: "多少钱", exTrans: "сколько стоит?",
+                 tip: '"цянь" с выдохом', icon: "💰"},
+                {char: "个", pinyin: "gè", tone: 4, initial: "g", final: "e",
+                 trans: "счётное слово", strokes: 3, example: "这个", exTrans: "этот",
+                 tip: '"гэ" коротко', icon: "📦"},
+                {char: "这", pinyin: "zhè", tone: 4, initial: "zh", final: "e",
+                 trans: "этот", strokes: 7, example: "这里", exTrans: "здесь",
+                 tip: '"чжэ" твёрдо', icon: "👇"},
+                {char: "那", pinyin: "nà", tone: 4, initial: "n", final: "a",
+                 trans: "тот", strokes: 6, example: "那里", exTrans: "там",
+                 tip: '"на" резко', icon: "👆"}
+            ],
+            phrases: [
+                {char: "早上好", pinyin: "zǎoshang hǎo", tone: 3, initial: "z/sh/h", final: "ao/ang/ao",
+                 trans: "Доброе утро!", strokes: 15, example: "早上好！你好吗？", exTrans: "Доброе утро! Как дела?",
+                 tip: "2 слога с 3-м тоном подряд", icon: "🌅", isPhrase: true},
+                {char: "晚上好", pinyin: "wǎnshang hǎo", tone: 3, initial: "w/sh/h", final: "an/ang/ao",
+                 trans: "Добрый вечер!", strokes: 20, example: "晚上好！吃饭了吗？", exTrans: "Добрый вечер! Поели?",
+                 tip: "3-й тон + лёгкий + 3-й тон", icon: "🌆", isPhrase: true},
+                {char: "多少钱", pinyin: "duōshao qián", tone: 2, initial: "d/sh/q", final: "uo/ao/ian",
+                 trans: "Сколько стоит?", strokes: 20, example: "这个多少钱？", exTrans: "Сколько это стоит?",
+                 tip: "1-й + 3-й + 2-й тон", icon: "💵", isPhrase: true},
+                {char: "听不懂", pinyin: "tīng bù dǒng", tone: 3, initial: "t/b/d", final: "ing/u/ong",
+                 trans: "Не понимаю (слушая)", strokes: 19, example: "我听不懂", exTrans: "Я не понимаю",
+                 tip: "1-й + 4-й + 3-й тон", icon: "🙉", isPhrase: true},
+                {char: "对不起", pinyin: "duìbuqǐ", tone: 4, initial: "d/b/q", final: "ui/u/i",
+                 trans: "Извините", strokes: 17, example: "对不起，我不懂", exTrans: "Извините, я не понимаю",
+                 tip: "4-й + лёгкий + 3-й тон", icon: "🙇", isPhrase: true},
+                {char: "谢谢", pinyin: "xièxie", tone: 0, initial: "x/x", final: "ie/ie",
+                 trans: "Спасибо", strokes: 12, example: "谢谢你", exTrans: "Спасибо тебе",
+                 tip: "4-й + лёгкий (повторение смягчает)", icon: "🙏", isPhrase: true}
+            ],
+            transport: [
+                {char: "车", pinyin: "chē", tone: 1, initial: "ch", final: "e",
+                 trans: "машина", strokes: 4, example: "开车", exTrans: "водить машину",
+                 tip: '"чэ" с выдохом', icon: "🚗"},
+                {char: "飞", pinyin: "fēi", tone: 1, initial: "f", final: "ei",
+                 trans: "лететь", strokes: 3, example: "飞机", exTrans: "самолёт",
+                 tip: '"фэй" как "фей"', icon: "✈️"},
+                {char: "机", pinyin: "jī", tone: 1, initial: "j", final: "i",
+                 trans: "машина/механизм", strokes: 6, example: "手机", exTrans: "телефон",
+                 tip: '"цзи" мягко', icon: "📱"}
+            ],
+            places: [
+                {char: "厕", pinyin: "cè", tone: 4, initial: "c", final: "e",
+                 trans: "туалет (часть слова)", strokes: 8, example: "厕所", exTrans: "туалет",
+                 tip: '"цэ" с выдохом', icon: "🚻"},
+                {char: "所", pinyin: "suǒ", tone: 3, initial: "s", final: "uo",
+                 trans: "место", strokes: 8, example: "所以", exTrans: "поэтому",
+                 tip: '"суо" вниз-вверх', icon: "🏢"},
+                {char: "在", pinyin: "zài", tone: 4, initial: "z", final: "ai",
+                 trans: "в/находиться", strokes: 6, example: "在哪里", exTrans: "где?",
+                 tip: '"цзай" резко', icon: "📍"},
+                {char: "哪", pinyin: "nǎ", tone: 3, initial: "n", final: "a",
+                 trans: "который (вопрос)", strokes: 9, example: "哪个", exTrans: "который?",
+                 tip: '"на" вниз-вверх', icon: "❓"},
+                {char: "里", pinyin: "lǐ", tone: 3, initial: "l", final: "i",
+                 trans: "внутри", strokes: 7, example: "这里", exTrans: "здесь",
+                 tip: '"ли" вниз-вверх', icon: "📍"}
+            ],
+            emergency: [
+                {char: "帮", pinyin: "bāng", tone: 1, initial: "b", final: "ang",
+                 trans: "помогать", strokes: 9, example: "帮助", exTrans: "помощь",
+                 tip: '"бан" носовое', icon: "🆘"},
+                {char: "医", pinyin: "yī", tone: 1, initial: "y", final: "i",
+                 trans: "лечить/врач", strokes: 7, example: "医院", exTrans: "больница",
+                 tip: '"и" ровно', icon: "🏥"},
+                {char: "病", pinyin: "bìng", tone: 4, initial: "b", final: "ing",
+                 trans: "болезнь", strokes: 10, example: "生病", exTrans: "заболеть",
+                 tip: '"бин" носовое', icon: "🤒"}
+            ]
+        };
+
+        const initials = [
+            {letter: "b", ipa: "[п]", type: "Губные", desc: "Короткое твёрдое П, без выдоха (как в 'стоп'). На письме — Б."},
+            {letter: "p", ipa: "[пх]", type: "Губные", desc: "П с сильным выдохом, как будто задуваете свечу. На письме — П."},
+            {letter: "m", ipa: "[м]", type: "Губные", desc: "Обычное русское М."},
+            {letter: "f", ipa: "[ф]", type: "Губные", desc: "Обычное русское Ф."},
+            {letter: "d", ipa: "[т]", type: "Переднеязычные", desc: "Короткое твёрдое Т, кончик языка к верхним зубам. На письме — Д."},
+            {letter: "t", ipa: "[тх]", type: "Переднеязычные", desc: "Т с сильным выдохом. На письме — Т."},
+            {letter: "n", ipa: "[н]", type: "Переднеязычные", desc: "Обычное русское Н."},
+            {letter: "l", ipa: "[ль]", type: "Переднеязычные", desc: "Мягкое Л, кончик к бугоркам над зубами."},
+            {letter: "g", ipa: "[к]", type: "Заднеязычные", desc: "Короткое твёрдое К (как в 'куст'). На письме — Г."},
+            {letter: "k", ipa: "[кх]", type: "Заднеязычные", desc: "К с очень сильным выдохом. На письме — К."},
+            {letter: "h", ipa: "[х]", type: "Заднеязычные", desc: "Грубое Х с трением, как дыхание на стекло. На письме — Х."},
+            {letter: "j", ipa: "[цз]", type: "Нёбные", desc: "Между мягким Дь и Зь. Губы в улыбку, кончик языка вниз. Перед 'и'."},
+            {letter: "q", ipa: "[ч]", type: "Нёбные", desc: "Как мягкое Ч с сильным выдохом. Перед 'и'."},
+            {letter: "x", ipa: "[с]", type: "Нёбные", desc: "Мягкое Сь, между 'сь' и 'щ'. Губы в улыбку. Перед 'и'."},
+            {letter: "zh", ipa: "[чж]", type: "Ретрофлексные", desc: "Твёрдое Чж, кончик языка загнут назад."},
+            {letter: "ch", ipa: "[ч]", type: "Ретрофлексные", desc: "Твёрдое Ч с выдохом, кончик назад."},
+            {letter: "sh", ipa: "[ш]", type: "Ретрофлексные", desc: "Твёрдое Ш, кончик языка загнут назад (как в 'широта')."},
+            {letter: "r", ipa: "[ж]", type: "Ретрофлексные", desc: "Между Ж и Р, кончик назад, не вибрирует."},
+            {letter: "z", ipa: "[цз]", type: "Переднеязычные", desc: "Твёрдое Дз, как в 'дзя."},
+            {letter: "c", ipa: "[ц]", type: "Переднеязычные", desc: "Ц с сильным выдохом."},
+            {letter: "s", ipa: "[с]", type: "Переднеязычные", desc: "Обычное русское С."},
+            {letter: "y", ipa: "[й]", type: "Полугласные", desc: "Как русское Й в 'йод'."},
+            {letter: "w", ipa: "[у/в]", type: "Полугласные", desc: "Как У или В, зависит от следующей гласной."}
+        ];
+
+        const finals = [
+            {letter: "a", ipa: "[а]", desc: "Как русское А, рот широко открыт."},
+            {letter: "o", ipa: "[о]", desc: "Как О, но губы округлены сильнее."},
+            {letter: "e", ipa: "[э/е]", desc: "После твёрдых — как Э, после мягких — как Е."},
+            {letter: "i", ipa: "[и/ы]", desc: "После шипящих — как Ы, иначе — как И."},
+            {letter: "u", ipa: "[у]", desc: "Как русское У, губы в трубочку."},
+            {letter: "ü", ipa: "[ю]", desc: "Как Ю, но без начального Й. Губы в улыбку."},
+            {letter: "ai", ipa: "[ай]", desc: "Скольжение от А к И, как в 'ай'."},
+            {letter: "ei", ipa: "[эй]", desc: "От Э к И, как в 'эй'."},
+            {letter: "ao", ipa: "[ао]", desc: "От А к О, как в 'Ао'."},
+            {letter: "ou", ipa: "[оу]", desc: "От О к У."},
+            {letter: "an", ipa: "[ань]", desc: "А с носовым призвуком, кончик языка вперёд."},
+            {letter: "en", ipa: "[энь]", desc: "Э с носовым, язык вперёд."},
+            {letter: "ang", ipa: "[ан]", desc: "А с носовым, язык назад (вельяризованное)."},
+            {letter: "eng", ipa: "[эн]", desc: "Э с носовым, язык назад."},
+            {letter: "ing", ipa: "[ин]", desc: "И с носовым, язык назад."},
+            {letter: "ong", ipa: "[ун]", desc: "У с носовым, язык назад."}
+        ];
+
+        const phrases = [
+            {num: 1, chinese: "多少钱？", pinyin: "Duōshao qián?", trans: "Сколько стоит?", 
+             tip: "Дуо (1-й тон, ровно) + шао (3-й, вниз-вверх) + цянь (2-й, вверх)"},
+            {num: 2, chinese: "我要这个", pinyin: "Wǒ yào zhège", trans: "Я хочу это",
+             tip: "Уо (3-й) + яо (4-й, резко вниз) + чжэ (3-й) + гэ (0-й, коротко)"},
+            {num: 3, chinese: "厕所在哪里？", pinyin: "Cèsuǒ zài nǎlǐ?", trans: "Где туалет?",
+             tip: "Цэ (4-й) + суо (3-й) + цай (4-й) + на (3-й) + ли (3-й) — много 3-х тонов!"},
+            {num: 4, chinese: "谢谢", pinyin: "Xièxie", trans: "Спасибо",
+             tip: "Се (4-й) + сие (0-й, коротко и легко). Повторение смягчает."},
+            {num: 5, chinese: "听不懂", pinyin: "Tīng bù dǒng", trans: "Не понимаю",
+             tip: "Тин (1-й, ровно) + бу (4-й) + дун (3-й, вниз-вверх)"}
+        ];
+
+        let currentCategory = 'food';
+
+        function showMainContent() {
+            document.getElementById('hero-section').style.display = 'none';
+            document.getElementById('main-content').classList.add('active');
+            renderCards('food');
+            renderPhonetics();
+            renderPhrases();
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+            
+            // Update pills
+            document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            renderCards(category);
+        }
+
+        function renderCards(category) {
+            const container = document.getElementById('cards-container');
+            const items = characters[category] || [];
+            
+            container.innerHTML = items.map(item => `
+                <div class="character-card ${category}-card">
+                    <button class="audio-btn" onclick="speak('${item.char}')">🔊</button>
+                    <div class="card-icon">${item.icon}</div>
+                    <div class="main-char">${item.char}</div>
+                    
+                    <div class="phonetic-box">
+                        <div class="pinyin-display">
+                            ${item.pinyin}
+                            <span class="tone-badge tone-${item.tone}">${item.tone}</span>
+                        </div>
+                        <div class="phonetic-breakdown">
+                            <span class="phoneme initial">${item.initial}</span>
+                            <span class="phoneme plus">+</span>
+                            <span class="phoneme final">${item.final}</span>
+                        </div>
+                        <div class="pronunciation-tip">${item.tip}</div>
+                    </div>
+                    
+                    <div class="translation">${item.trans}</div>
+                    <div class="strokes">${item.strokes} черт</div>
+                    
+                    <div class="example-box">
+                        <div class="example-label">Пример:</div>
+                        <div class="example-text">${item.example}</div>
+                        <div class="example-trans">${item.exTrans}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPhonetics() {
+            // Initials
+            const initialsContainer = document.getElementById('initials-grid');
+            initialsContainer.innerHTML = initials.map(i => `
+                <div class="phonetic-card">
+                    <div class="phonetic-header">
+                        <div class="letter-box">${i.letter}</div>
+                        <div class="sound-info">
+                            <h3>${i.ipa}</h3>
+                            <div class="sound-type">${i.type}</div>
+                        </div>
+                    </div>
+                    <div class="phonetic-description">${i.desc}</div>
+                </div>
+            `).join('');
+
+            // Finals
+            const finalsContainer = document.getElementById('finals-grid');
+            finalsContainer.innerHTML = finals.map(f => `
+                <div class="phonetic-card">
+                    <div class="phonetic-header">
+                        <div class="letter-box">${f.letter}</div>
+                        <div class="sound-info">
+                            <h3>${f.ipa}</h3>
+                        </div>
+                    </div>
+                    <div class="phonetic-description">${f.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderPhrases() {
+            const container = document.getElementById('phrases-container');
+            container.innerHTML = phrases.map(p => `
+                <div class="phrase-card">
+                    <div class="phrase-number">${p.num}</div>
+                    <button class="audio-btn" onclick="speak('${p.chinese}')">🔊</button>
+                    <div class="phrase-content">
+                        <div class="phrase-chinese">${p.chinese}</div>
+                        <div class="phrase-pinyin">${p.pinyin}</div>
+                        <div class="phrase-russian">${p.trans}</div>
+                        <div class="phrase-tip">
+                            <span class="tip-icon">💡</span>
+                            <span>${p.tip}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 0.7;
+                utterance.pitch = 1;
+                
+                const voices = window.speechSynthesis.getVoices();
+                const chineseVoice = voices.find(v => v.lang.includes('zh') || v.lang.includes('CN'));
+                if (chineseVoice) utterance.voice = chineseVoice;
+                
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Ваш браузер не поддерживает синтез речи');
+            }
+        }
+
+        // Load voices
+        window.speechSynthesis.getVoices();
+    </script>
+</body>
+</html>
